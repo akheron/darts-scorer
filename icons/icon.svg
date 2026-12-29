@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <clipPath id="light-segments">
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(0)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(36)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(72)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(108)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(144)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(180)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(216)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(252)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(288)"/>
+    <path d="M0 0L220 -34.845V34.845z" transform="rotate(324)"/>
+  </clipPath>
+  <rect width="512" height="512" fill="#231c17"/>
+  <g transform="translate(256 256)">
+    <circle r="200" fill="#d9694f"/>
+    <circle r="176" fill="#3b3028"/>
+    <circle r="116" fill="#d9694f"/>
+    <circle r="92" fill="#3b3028"/>
+    <g clip-path="url(#light-segments)">
+      <circle r="200" fill="#5fa777"/>
+      <circle r="176" fill="#f3e7d6"/>
+      <circle r="116" fill="#5fa777"/>
+      <circle r="92" fill="#f3e7d6"/>
+    </g>
+    <circle r="32" fill="#5fa777"/>
+    <circle r="15" fill="#d9694f"/>
+  </g>
+</svg>
