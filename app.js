@@ -159,6 +159,17 @@ function undo() {
   update({ darts: game.darts.slice(0, -1) });
 }
 
+async function enableOfflineUse() {
+  try {
+    const registration = await navigator.serviceWorker.register(
+      "service-worker.js",
+    );
+    registration.active?.postMessage("refresh");
+  } catch (error) {
+    console.warn("Registering the service worker failed", error);
+  }
+}
+
 function buildKeypad() {
   const numbers = Array.from({ length: 20 }, (_, i) => i + 1);
   const keys = [...numbers, 25, 0].map((number) => {
@@ -261,3 +272,8 @@ $("undo-win").addEventListener("click", undo);
 
 buildKeypad();
 render();
+
+if ("serviceWorker" in navigator) {
+  // A refresh during the page load could mix old and new files.
+  window.addEventListener("load", enableOfflineUse);
+}
