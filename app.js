@@ -154,6 +154,11 @@ function throwDart(number) {
   update({ darts: [...game.darts, dart] });
 }
 
+function quit() {
+  const started = game.darts.length > 0 || game.legs.some((count) => count > 0);
+  if (!started || confirm(text().confirmQuit)) update({ screen: "setup" });
+}
+
 function undo() {
   multiplier = 1;
   update({ darts: game.darts.slice(0, -1) });
@@ -255,11 +260,7 @@ $("switch-finish").addEventListener("click", () => {
     update(switchFinishRule(game));
   }
 });
-$("quit").addEventListener("click", () => {
-  if (game.darts.length === 0 || confirm(text().confirmQuit)) {
-    update({ screen: "setup" });
-  }
-});
+$("quit").addEventListener("click", quit);
 $("next-leg").addEventListener("click", () => {
   const { winner } = replay(game);
   update({
@@ -269,6 +270,7 @@ $("next-leg").addEventListener("click", () => {
   });
 });
 $("undo-win").addEventListener("click", undo);
+$("quit-after-win").addEventListener("click", quit);
 
 buildKeypad();
 render();
