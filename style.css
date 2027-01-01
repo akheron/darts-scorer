@@ -125,10 +125,34 @@ h2 {
   background: var(--surface);
 }
 
+.handle,
 .remove {
   width: 46px;
   padding: 0;
   font-size: 22px;
+}
+
+.handle {
+  background: none;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragged {
+  position: relative;
+  z-index: 1;
+}
+
+.dragged input {
+  background: var(--raised);
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 8px 20px rgb(0 0 0 / 60%);
+}
+
+.dragged .handle {
+  cursor: grabbing;
 }
 
 .choices {

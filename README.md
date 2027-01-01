@@ -4,7 +4,7 @@ A score counter for darts games such as 501, for the browser of a phone. The use
 
 Open it here: https://akheron.github.io/darts-scorer/
 
-- 1 to 8 players
+- 1 to 8 players, which you can drag into a different order
 - 301, 501, 701 or a custom starting score
 - Double out or straight out, which you can change during the game
 - Checkout suggestions, averages and won legs

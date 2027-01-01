@@ -84,11 +84,18 @@ function renderSetup() {
       remove.addEventListener("click", () =>
         update({ players: game.players.toSpliced(index, 1) }),
       );
-      row.append(input, remove);
+      row.append(dragHandle(row, name, index), input, remove);
       return row;
     }),
   );
   $("add-player").disabled = game.players.length >= MAX_PLAYERS;
+  renderStartScore();
+  for (const button of $("finish-rule").children) {
+    button.ariaPressed = (button.dataset.double === "true") === game.doubleOut;
+  }
+}
+
+function renderStartScore() {
   for (const button of $("start-score").querySelectorAll("button")) {
     button.ariaPressed = Number(button.dataset.score) === game.startScore;
   }
@@ -98,9 +105,61 @@ function renderSetup() {
   if (document.activeElement !== customScore) {
     customScore.value = isCustom ? game.startScore : "";
   }
-  for (const button of $("finish-rule").children) {
-    button.ariaPressed = (button.dataset.double === "true") === game.doubleOut;
-  }
+}
+
+function dragHandle(row, name, index) {
+  const handle = element("button", "handle", "≡");
+  handle.setAttribute("aria-label", text().move(name));
+  handle.disabled = game.players.length === 1;
+  handle.addEventListener("pointerdown", (event) => {
+    handle.setPointerCapture(event.pointerId);
+    startDrag(row, handle, event.clientY);
+  });
+  handle.addEventListener("keydown", (event) => {
+    const target = index + { ArrowUp: -1, ArrowDown: 1 }[event.key];
+    if (!(target in game.players)) return;
+    event.preventDefault();
+    const moved = game.players[index];
+    update({
+      players: game.players.toSpliced(index, 1).toSpliced(target, 0, moved),
+    });
+    $("names").children[target].querySelector(".handle").focus();
+  });
+  return handle;
+}
+
+function startDrag(row, handle, pointerY) {
+  let startY = pointerY;
+
+  // The neighbors move around the dragged row, because a move of the row itself
+  // in the document would end the pointer capture.
+  const follow = ({ clientY }) => {
+    const next = row.nextElementSibling;
+    const previous = row.previousElementSibling;
+    const toNext = next ? next.offsetTop - row.offsetTop : Infinity;
+    const toPrevious = previous ? previous.offsetTop - row.offsetTop : -Infinity;
+    const offset = clientY - startY;
+    if (offset > toNext / 2) {
+      row.before(next);
+      startY += toNext;
+      follow({ clientY });
+    } else if (offset < toPrevious / 2) {
+      row.after(previous);
+      startY += toPrevious;
+      follow({ clientY });
+    } else {
+      row.style.transform = `translateY(${offset}px)`;
+    }
+  };
+
+  const drop = () => {
+    const inputs = [...$("names").querySelectorAll("input")];
+    update({ players: inputs.map((input) => input.value) });
+  };
+
+  row.classList.add("dragged");
+  handle.addEventListener("pointermove", follow);
+  handle.addEventListener("lostpointercapture", drop, { once: true });
 }
 
 function renderPlayers(state) {
@@ -240,7 +299,7 @@ $("custom-score").addEventListener("input", ({ target }) => {
     startScore: score >= MIN_START_SCORE ? score : defaults.startScore,
   });
 });
-$("custom-score").addEventListener("blur", render);
+$("custom-score").addEventListener("blur", renderStartScore);
 $("finish-rule").addEventListener("click", ({ target }) => {
   if (target.dataset.double) update({ doubleOut: target.dataset.double === "true" });
 });
